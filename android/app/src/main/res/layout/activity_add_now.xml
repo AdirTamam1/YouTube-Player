@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".addNow">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="16dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/button_container">
+
+        <!-- Title -->
+        <TextView
+            android:id="@+id/tv_select_video"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Select video to add"
+            android:textSize="18sp"
+            android:layout_gravity="center_horizontal"
+            android:paddingBottom="16dp"/>
+
+        <!-- EditText for video title -->
+        <EditText
+            android:id="@+id/et_video_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Enter video title"
+            android:layout_marginBottom="16dp"/>
+
+        <EditText
+            android:id="@+id/et_video_description"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Enter video description"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- Button to load video -->
+        <Button
+            android:id="@+id/btn_load_video"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Load Video from Phone"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- Button to load thumbnail -->
+        <Button
+            android:id="@+id/btn_load_thumbnail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Load Thumbnail from Phone"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- ImageView to display the selected thumbnail -->
+        <ImageView
+            android:id="@+id/img_thumbnail"
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:scaleType="centerCrop"
+            android:layout_marginBottom="16dp"
+            android:visibility="gone"/>
+
+        <!-- Button to add video -->
+        <Button
+            android:id="@+id/btn_add_video"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Add Video Now"/>
+    </LinearLayout>
+
+    <!-- Buttons at the bottom -->
+    <LinearLayout
+        android:id="@+id/button_container"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <Button
+            android:id="@+id/btn_home"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:drawableTop="@drawable/ic_home"
+            android:gravity="center"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp"
+            android:text="Home"
+            android:textAlignment="center" />
+
+        <Button
+            android:id="@+id/btn_shorts"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:drawableTop="@drawable/ic_shorts"
+            android:gravity="center"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp"
+            android:text="Shorts"
+            android:textAlignment="center" />
+
+        <Button
+            android:id="@+id/btn_you"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:drawableTop="@drawable/ic_you"
+            android:gravity="center"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp"
+            android:text="You"
+            android:textAlignment="center" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

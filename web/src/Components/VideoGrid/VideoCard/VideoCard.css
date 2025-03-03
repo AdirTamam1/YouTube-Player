@@ -1,0 +1,15 @@
+.VideoCard {
+  transform: none !important;
+}
+
+
+.card-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0;
+  padding: 0;
+}
+
+.card-img-top {
+    border-radius: 5px;
+}

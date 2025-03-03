@@ -1,0 +1,10 @@
+[
+    {
+        "id": 1,
+        "username": "johndoe",
+        "displayName": "John Doe",
+        "password": "pass",
+        "pfp": "/pfps/placeholder.jpg",
+        "subscribers": 300000
+    }
+]

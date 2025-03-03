@@ -1,0 +1,25 @@
+.display-name-xs {
+    margin: 0;
+    padding: 0;
+    max-width: 100px;
+}
+
+
+.display-name-sm {
+    margin: 0;
+    padding: 0;
+    max-width: 150px;
+}
+
+
+.display-name-md {
+    margin: 0;
+    padding: 0;
+    max-width: 200px;
+}
+
+.display-name-lg {
+    margin: 0;
+    padding: 0;
+    max-width: 300px;
+}

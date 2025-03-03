@@ -1,0 +1,9 @@
+.sidebar-button-label {
+  width: 200px;
+}
+
+.sidebar-button {
+  width: 100%;
+  padding-top: 100%;
+  position: relative;
+}

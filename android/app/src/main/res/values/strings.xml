@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">YouTube-Android</string>
+    <string name="login_etUsername">Username</string>
+    <string name="login_etPassword">Password</string>
+    <string name="login_btnLogin">Login</string>
+    <string name="login_ytLogo">YouTube</string>
+    <string name="login_btnJoin">Join Now</string>
+    <string name="login_page">Login Page:</string>
+    <string name="register_etPassword">Re-Enter Password</string>
+    <string name="register_btnRegister">Sign Up</string>
+    <string name="title_activity_register_page">RegisterPage</string>
+    <string name="register_page">Register Page:</string>
+    <string name="register_display_name">Display Name</string>
+    <string name="play_or_pause">play or pause</string>
+    <string name="video_author">%1$s • </string>
+    <string name="video_views">%1$s • </string>
+    <string name="video_date">%1$s</string>
+
+</resources>

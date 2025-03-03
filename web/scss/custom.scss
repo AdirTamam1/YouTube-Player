@@ -1,0 +1,85 @@
+@import "../node_modules/bootstrap/scss/functions";
+
+// Custom variables
+$primary: #d52f2f;
+$btn-transition: 0.15s;
+$grid-breakpoints: (
+  xs: 0,
+  sm: 576px,
+  md: 768px,
+  lg: 992px,
+  xl: 1200px,
+  xxl: 1600px,
+  xxxl: 1800px,
+  xxxxl: 2000px,
+);
+
+@import "../node_modules/bootstrap/scss/bootstrap";
+
+.btn:hover {
+  transform: scale(1.04);
+}
+
+.btn:active {
+  transform: scale(1.02);
+}
+
+@include media-breakpoint-up(xl) {
+  .MainColumn {
+    min-width: 800px;
+  }
+}
+
+
+.btn-transparent-primary {
+  background-color: transparent;
+  --bs-btn-active-color: var(--bs-body-color);
+
+  &:hover {
+    background-color: mix($primary, transparent, 10%);
+    border-color: transparent !important;
+    color: $btn-color;
+  }
+
+  &:active {
+    background-color: mix($primary, transparent, 15%) !important;
+    border-color: mix($primary, transparent, 50%) !important;
+  }
+}
+
+.btn-transparent-primary-strong {
+  background-color: transparent;
+  --bs-btn-active-color: var(--bs-light);
+
+  &:hover {
+    background-color: mix($primary, transparent, 20%);
+    border-color: transparent !important;
+  }
+
+  &:active {
+    background-color: $primary !important;
+    border-color: $primary !important;
+    color: var(--bs-light);
+  }
+}
+
+@include color-mode(dark) {
+  .btn-transparent-primary {
+    color: $btn-color;
+
+    &:hover {
+      background-color: mix($primary, transparent, 20%);
+      color: $btn-color;
+    }
+
+    &:active {
+      background-color: mix($primary, transparent, 25%) !important;
+    }
+  }
+  .btn-transparent-primary-strong {
+    &:hover {
+      background-color: mix($primary, transparent, 30%);
+      border-color: transparent !important;
+    }
+  }
+}

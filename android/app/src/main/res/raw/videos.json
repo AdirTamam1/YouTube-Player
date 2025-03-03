@@ -1,0 +1,95 @@
+[
+  {
+    "VidName": "i survived a car crash",
+    "author": "johndoe",
+    "uploadDate": 1717189200000,
+    "thumbnail": "android.resource://com.example.youtube_android/drawable/pic1",
+    "views": "2323",
+     "uri": "android.resource://com.example.youtube_android/raw/sample",
+      "description": "please drop a like on this video"
+  },
+  {
+    "VidName": "you shouldn't watch this video",
+    "author": "johndoe",
+    "uploadDate": 1717189200000,
+    "thumbnail": "android.resource://com.example.youtube_android/drawable/a1",
+    "views": "1550000",
+    "uri": "android.resource://com.example.youtube_android/raw/sample",
+    "description": "this is a description"
+
+  },
+  {
+    "VidName": "this is amazing",
+    "author": "johndoe",
+    "uploadDate": 1717189200000,
+    "thumbnail": "android.resource://com.example.youtube_android/drawable/a2",
+    "views": "21",
+    "uri": "android.resource://com.example.youtube_android/raw/sample",
+    "description": "please drop a comment on this video"
+  },
+  {
+    "VidName": "i survived a car crash",
+    "author": "johndoe",
+    "uploadDate": 1717189200000,
+    "thumbnail": "android.resource://com.example.youtube_android/drawable/a3",
+    "views": "72323",
+    "uri": "android.resource://com.example.youtube_android/raw/sample",
+    "description": "please share this video"
+  },
+  {
+    "VidName": "wow",
+    "author": "johndoe",
+    "uploadDate": 1717189200000,
+    "thumbnail": "android.resource://com.example.youtube_android/drawable/a4",
+    "views": "2",
+    "uri": "android.resource://com.example.youtube_android/raw/sample",
+    "description": "please drop a like on this video"
+  },
+  {
+    "VidName": "very good",
+    "author": "johndoe",
+    "uploadDate": 1717189200000,
+    "thumbnail": "android.resource://com.example.youtube_android/drawable/a5",
+    "views": "2",
+    "uri": "android.resource://com.example.youtube_android/raw/sample",
+    "description": "please share this video"
+  },
+  {
+    "VidName": "dont watch",
+    "author": "johndoe",
+    "uploadDate": 1717189200000,
+    "thumbnail": "android.resource://com.example.youtube_android/drawable/a6",
+    "views": "2",
+    "uri": "android.resource://com.example.youtube_android/raw/sample",
+    "description": "please drop a comment on this video"
+  },
+  {
+    "VidName": "next time",
+    "author": "johndoe",
+    "uploadDate": 1717189200000,
+    "thumbnail": "android.resource://com.example.youtube_android/drawable/a7",
+    "views": "2",
+    "uri": "android.resource://com.example.youtube_android/raw/sample",
+    "description": "please drop a like on this video"
+  },
+  {
+    "VidName": "some title",
+    "author": "johndoe",
+    "uploadDate": 1717189200000,
+    "thumbnail": "android.resource://com.example.youtube_android/drawable/pic1",
+    "views": "2",
+    "uri": "android.resource://com.example.youtube_android/raw/sample",
+    "description": "please drop a comment on this video"
+  },
+  {
+    "VidName": "best video",
+    "author": "johndoe",
+    "uploadDate": 1717189200000,
+    "thumbnail": "android.resource://com.example.youtube_android/drawable/pic1",
+    "views": "2",
+    "uri": "android.resource://com.example.youtube_android/raw/sample",
+    "description": "please drop a like on this video"
+  }
+
+
+]

@@ -1,0 +1,6 @@
+<resources>
+    <color name="my_dark_primary">#121212</color>
+    <color name="my_dark_primary_dark">#000000</color>
+    <color name="my_dark_accent">#BB86FC</color>
+    <color name="buttonTextColor">#FFFFFFFF</color> <!-- Text color for buttons in dark theme -->
+</resources>

@@ -1,0 +1,12 @@
+.VideoItemImage {
+  max-width: 400px;
+  flex: 2 1.5 400px;
+}
+
+#VideoItemBody {
+  flex: 1 2 600px;
+}
+
+.VideoItem {
+  transform: none !important;
+}

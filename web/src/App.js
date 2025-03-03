@@ -1,0 +1,66 @@
+import { createContext, useEffect, useRef, useState } from "react";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import "./App.css";
+import CreateVideoPage from "./CreateVideoPage/CreateVideoPage";
+import HomePage from "./HomePage/HomePage";
+import LoginPage from "./LoginPage/LoginPage";
+import RegisterPage from "./RegisterPage/RegisterPage";
+import users from "./users.json";
+
+export const ThemeContext = createContext("system");
+export const CurrentUserContext = createContext(null);
+
+function App() {
+  const [theme, setTheme] = useState("system");
+  const [currentUser, setCurrentUser] = useState(null);
+  const [videos, setVideos] = useState([]);
+
+  const usersRef = useRef(users);
+
+  return (
+    <div
+      className="App bg-body"
+      data-bs-theme={
+        theme === "system"
+          ? window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light"
+          : theme
+      }
+    >
+      <div className="container-fluid vh-100">
+        <div className="row h-100">
+          <ThemeContext.Provider value={{ theme, setTheme }}>
+            <CurrentUserContext.Provider
+              value={{ currentUser, setCurrentUser }}
+            >
+                <BrowserRouter>
+                  <Routes>
+                    <Route
+                      path="/*"
+                      element={<HomePage users={usersRef} />}
+                    ></Route>
+                    <Route
+                      path="/register"
+                      element={<RegisterPage users={usersRef} />}
+                    ></Route>
+                    <Route
+                      path="/login"
+                      element={<LoginPage users={usersRef} />}
+                    ></Route>
+                    <Route
+                      path="/create"
+                      element={<CreateVideoPage videos={videos} setVideos={setVideos} />}
+                    ></Route>
+                    {/* Add other top-level routes here */}
+                  </Routes>
+                </BrowserRouter>
+            </CurrentUserContext.Provider>
+          </ThemeContext.Provider>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default App;

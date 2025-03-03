@@ -1,0 +1,14 @@
+#create-page {
+  width: 2000px;
+}
+
+
+
+.video-placeholder img {
+  margin-bottom: 1rem;
+}
+
+#video-preview {
+  border-radius: 10px;
+  max-height: 600px;
+}

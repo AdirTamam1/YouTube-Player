@@ -1,0 +1,10 @@
+[
+  {
+    "id": 1,
+    "username": "johndoe",
+    "displayName": "John Doe",
+    "password": "pass",
+    "pfp": "android.resource://com.example.youtube_android/drawable/user",
+    "subscribers": 300000
+  }
+]
