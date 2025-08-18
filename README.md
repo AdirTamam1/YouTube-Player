@@ -20,12 +20,12 @@ This project was developed as a team assignment, with collaboration workflows us
 - Bootstrap  
 
 **Mobile**  
-- Android (Java/Kotlin, Android Studio)  
+- Android (Java, Android Studio)  
 
 **Backend**  
-- Node.js (custom REST API)  
+- Node.js (REST API)  
 - JWT Authentication  
-- MongoDB (Mongoose ODM if applicable)  
+- MongoDB  
 
 **Collaboration & Tools**  
 - GitHub for version control & branching strategy  
