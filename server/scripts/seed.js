@@ -49,7 +49,7 @@ const DEMO_VIDEOS = [
     description:
       "Another bundled sample. Try logging in as demo / demo1234 to comment, or register your own account and upload something.",
     video: "/videos/sunset.mp4",
-    thumbnail: "/thumbnails/placeholder.png",
+    thumbnail: "/thumbnails/sunset.jpg",
     views: 342,
   },
 ];
@@ -88,7 +88,21 @@ async function main() {
   for (const spec of DEMO_VIDEOS) {
     let video = await Video.findOne({ title: spec.title });
     if (video) {
-      console.log(`Video "${spec.title}" already exists, skipping.`);
+      // Bring an existing demo video back in line with the spec above, so
+      // re-running the seed picks up a changed thumbnail or description
+      // instead of silently leaving the old one in place.
+      const changes = [];
+      if (video.thumbnail !== spec.thumbnail) changes.push("thumbnail");
+      if (video.description !== spec.description) changes.push("description");
+
+      if (changes.length > 0) {
+        video.thumbnail = spec.thumbnail;
+        video.description = spec.description;
+        await video.save();
+        console.log(`Updated ${changes.join(" and ")} for "${spec.title}"`);
+      } else {
+        console.log(`Video "${spec.title}" already up to date, skipping.`);
+      }
     } else {
       video = new Video({
         title: spec.title,

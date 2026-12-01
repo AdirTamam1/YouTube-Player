@@ -4,8 +4,13 @@ A full-stack video sharing application: upload and watch videos, comment, manage
 profile, and sign in with JWT authentication. Available as a **React web app** and a
 **native Android app**, both backed by one Node.js REST API and MongoDB.
 
-**Live demo:** _add your deployed URL here_
-**Demo login:** `demo` / `demo1234`
+### ▶ [**Try it live**](https://youtube-player-p00a.onrender.com)
+
+**Demo login:** `demo` / `demo1234` — or register your own account and upload a video.
+
+> Hosted on Render's free tier, which sleeps after 15 minutes of inactivity.
+> **The first request can take up to 50 seconds to wake the server.** After
+> that it's fast. It isn't broken, it's just waking up.
 
 ---
 
@@ -167,6 +172,16 @@ A [`render.yaml`](render.yaml) blueprint is included. On Render, choose
 **New → Blueprint**, point it at this repository, and set
 `MONGO_CONNECTION_STRING` in the dashboard — everything else is in the
 blueprint.
+
+Two things that will bite you if you skip them:
+
+- **Pin the Node version.** `engines.node` is set to `22.x`. Node 24 removed
+  `SlowBuffer`, which `jsonwebtoken` still reaches for through its dependency
+  chain, so on a newer Node the build succeeds and the process then dies at
+  startup with `Cannot read properties of undefined (reading 'prototype')`.
+- **Open the Atlas IP access list.** Hosted apps get no fixed outbound IP, so
+  Atlas → Network Access must include `0.0.0.0/0`. Without it the app starts,
+  fails to reach the database, and exits. Run `npm run check` to confirm.
 
 Render runs the app as an ordinary long-lived Node process, which suits video
 streaming. Serverless platforms such as Vercel impose per-request time and
