@@ -16,12 +16,12 @@ public class RetrofitClient {
 
     // Where the backend lives. Retrofit requires the trailing slash.
     //
-    // Production (default): the app works on its own, no local server needed.
-    // For local development against a server on your own machine, swap in the
-    // commented line below - 10.0.2.2 is the Android emulator's route to the
-    // host machine's localhost.
-    public static final String BASE_URL = "https://youtube-player-p00a.onrender.com/";
-    // public static final String BASE_URL = "http://10.0.2.2:3002/";
+    // Default is local development: 10.0.2.2 is the Android emulator's route
+    // to the host machine's localhost, so run the server with `npm start`
+    // first. To run against the deployed backend instead, swap in the
+    // commented line below.
+    public static final String BASE_URL = "http://10.0.2.2:3002/";
+    // public static final String BASE_URL = "https://youtube-player-p00a.onrender.com/";
 
     // The backend is hosted on a free tier that sleeps after inactivity and
     // can take up to ~50 seconds to wake. OkHttp defaults to 10 seconds, so

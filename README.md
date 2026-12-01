@@ -144,11 +144,11 @@ the backend, so API calls and video playback both work.
 ### Android app
 
 1. Open the `android` directory in Android Studio and sync Gradle.
-2. It points at the deployed backend by default, so it runs without a local
-   server. To develop against your own machine instead, swap `BASE_URL` in
-   `android/app/src/main/java/com/example/youtube_android/api/RetrofitClient.java`
-   for the commented `http://10.0.2.2:3002/` line (10.0.2.2 is the emulator's
-   route to the host machine's localhost).
+2. Start the backend locally (`npm start` in `server`). The app points at
+   `http://10.0.2.2:3002/` by default - the emulator's route to the host
+   machine's localhost. To run it against the deployed backend instead, swap
+   in the commented URL in
+   `android/app/src/main/java/com/example/youtube_android/api/RetrofitClient.java`.
 3. Run on an emulator or device.
 
 ---

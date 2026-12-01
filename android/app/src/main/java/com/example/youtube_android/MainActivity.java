@@ -46,7 +46,9 @@ public class MainActivity extends AppCompatActivity {
             UserNameLogin = findViewById(R.id.UserNameLogin);
             passwordLogin = findViewById(R.id.PasswordLogin);
 
-            String username = UserNameLogin.getText().toString();
+            // Android soft keyboards often append a trailing space after
+            // autocomplete, which would never match the stored username.
+            String username = UserNameLogin.getText().toString().trim();
             String password = passwordLogin.getText().toString();
             performLogin(username, password);
 
