@@ -111,7 +111,7 @@ public class VideoPage extends AppCompatActivity {
         UserViewModel userViewModel = new ViewModelProvider(this).get(UserViewModel.class);
         userViewModel.getUser(authorId).observe(this, user -> {
             String profileImg = user.getPfp();
-            String url = RetrofitClient.BASE_URL + profileImg;
+            String url = RetrofitClient.mediaUrl(profileImg);
             new DownloadImageTask(profile, url).execute();
             String info = user.getDisplayName() + " • " + currentVideo.getViewsCompact() + "  • " + currentVideo.getRelativeUploadDate();
             videoInfo.setText(info);
@@ -123,7 +123,7 @@ public class VideoPage extends AppCompatActivity {
         MediaController mediaController = new MediaController(this);
         videoView.setMediaController(mediaController);
         mediaController.setAnchorView(videoView);
-        Uri uri = Uri.parse(RetrofitClient.BASE_URL + videoPath);
+        Uri uri = Uri.parse(RetrofitClient.mediaUrl(videoPath));
         videoView.setVideoURI(uri);
 
         videoView.setOnPreparedListener(mp -> {

@@ -121,7 +121,7 @@ public class CommentListAdapter extends RecyclerView.Adapter<CommentListAdapter.
                 return;
             }
 
-            new DownloadImageTask(holder.profilePicture, RetrofitClient.BASE_URL + userResponse.getPfp()).execute();
+            new DownloadImageTask(holder.profilePicture, RetrofitClient.mediaUrl(userResponse.getPfp())).execute();
         });
 
         holder.btnEdit.setOnClickListener(v -> showPopupMenu(v, holder));

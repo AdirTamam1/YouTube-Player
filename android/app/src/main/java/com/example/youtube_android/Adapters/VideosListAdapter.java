@@ -71,7 +71,7 @@ public class VideosListAdapter extends RecyclerView.Adapter<VideosListAdapter.Vi
             Video current = videos.get(position);
             String authorId = current.getAuthorId();
 
-            String thumbnailUrl = RetrofitClient.BASE_URL + current.getThumbnail();
+            String thumbnailUrl = RetrofitClient.mediaUrl(current.getThumbnail());
             new DownloadImageTask(holder.thumbnail, thumbnailUrl).execute();
             holder.title.setText(current.getTitle());
             holder.views.setText(context.getString(R.string.video_views, current.getViewsCompact()));
@@ -88,7 +88,7 @@ public class VideosListAdapter extends RecyclerView.Adapter<VideosListAdapter.Vi
             userViewModel.getUser(authorId).observe(lifecycleOwner, user -> {
                 if (user != null) {
                     holder.displayName.setText(context.getString(R.string.video_author, user.getDisplayName()));
-                    String url = RetrofitClient.BASE_URL + user.getPfp();
+                    String url = RetrofitClient.mediaUrl(user.getPfp());
                     new DownloadImageTask(holder.ProfilePic, url).execute();
                 } else {
                     holder.displayName.setText("Unknown User");

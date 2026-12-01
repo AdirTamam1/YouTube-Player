@@ -72,7 +72,7 @@ public class addVideo extends AppCompatActivity implements VideosListAdapter.OnI
 
         imageViewProfile = findViewById(R.id.profile_image);
         String pfp = user.getPfp();
-        String pfpUrl = RetrofitClient.BASE_URL + pfp;
+        String pfpUrl = RetrofitClient.mediaUrl(pfp);
         new DownloadImageTask(imageViewProfile, pfpUrl).execute();
 
         Button btn_home = findViewById(R.id.btn_home);
