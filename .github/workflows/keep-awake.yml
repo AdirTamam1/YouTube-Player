@@ -1,0 +1,51 @@
+name: Keep demo awake
+
+# Render's free tier sleeps a service after 15 minutes of inactivity, and
+# waking it takes up to ~50 seconds. This pings the health endpoint during
+# daytime hours so anyone opening the demo link gets an instant response.
+#
+# Deliberately not 24/7. A free Render account gets 750 instance-hours per
+# month; staying awake around the clock would consume ~730 of them and leave
+# nothing for anything else. Daytime only costs roughly 420 hours and covers
+# the hours someone would actually be looking.
+#
+# Times are UTC. The 06-19 range covers 09:00-21:00 Israel time across both
+# standard time (UTC+2) and daylight saving (UTC+3).
+
+on:
+  schedule:
+    - cron: "*/10 6-19 * * *"
+  # Lets you trigger it by hand from the Actions tab to wake the demo early.
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ping health endpoint
+        run: |
+          URL="https://youtube-player-p00a.onrender.com/healthz"
+
+          # A sleeping instance can take ~50s to wake, so allow a generous
+          # timeout and retry rather than failing on the first slow response.
+          for attempt in 1 2 3; do
+            echo "Attempt $attempt: GET $URL"
+            code=$(curl --silent --show-error --location \
+                        --max-time 90 \
+                        --output /tmp/health.json \
+                        --write-out "%{http_code}" \
+                        "$URL") && rc=0 || rc=$?
+
+            if [ "$rc" -eq 0 ] && [ "$code" = "200" ]; then
+              echo "OK ($code)"
+              cat /tmp/health.json
+              exit 0
+            fi
+
+            echo "Attempt $attempt failed (curl exit $rc, http $code)"
+            [ "$attempt" -lt 3 ] && sleep 20
+          done
+
+          echo "::error::Demo did not respond with 200 after 3 attempts"
+          exit 1

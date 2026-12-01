@@ -18,6 +18,13 @@ services:
     rootDir: server
     buildCommand: npm install && npm run build
     startCommand: npm start
+    # rootDir limits auto-deploys to commits that touch server/, but the build
+    # also compiles web/ into what gets served. Without this filter a
+    # frontend-only commit is silently ignored and never deployed.
+    buildFilter:
+      paths:
+        - server/**
+        - web/**
     healthCheckPath: /healthz
     envVars:
       # Pinned: Node 24+ removed SlowBuffer, which jsonwebtoken's
