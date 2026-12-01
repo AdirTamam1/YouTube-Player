@@ -20,6 +20,10 @@ services:
     startCommand: npm start
     healthCheckPath: /healthz
     envVars:
+      # Pinned: Node 24+ removed SlowBuffer, which jsonwebtoken's
+      # transitive dependency buffer-equal-constant-time still relies on.
+      - key: NODE_VERSION
+        value: 22.23.5
       - key: NODE_ENV
         value: production
       # Generated once by Render and kept thereafter, so logins survive
