@@ -6,16 +6,19 @@ name: Keep demo awake
 #
 # Deliberately not 24/7. A free Render account gets 750 instance-hours per
 # month; staying awake around the clock would consume ~730 of them and leave
-# nothing for anything else. Daytime only costs roughly 420 hours and covers
-# the hours someone would actually be looking.
+# nothing for anything else.
 #
-# Times are UTC. The 06-19 range covers 09:00-21:00 Israel time across both
-# standard time (UTC+2) and daylight saving (UTC+3).
+# The target window is 09:00-21:00 Israel time. GitHub cron only understands
+# UTC and Israel observes daylight saving (UTC+2 in winter, UTC+3 in summer),
+# so a fixed UTC schedule would drift by an hour twice a year. Instead the
+# cron covers the union of both (06:00-18:59 UTC) and the first step below
+# checks the real local time, which handles the DST switch by itself.
 
 on:
   schedule:
-    - cron: "*/10 6-19 * * *"
+    - cron: "*/10 6-18 * * *"
   # Lets you trigger it by hand from the Actions tab to wake the demo early.
+  # A manual run always pings, regardless of the time.
   workflow_dispatch:
 
 jobs:
@@ -23,7 +26,23 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - name: Check Israel local time
+        id: window
+        run: |
+          HOUR=$(TZ=Asia/Jerusalem date +%H)
+          LOCAL=$(TZ=Asia/Jerusalem date "+%Y-%m-%d %H:%M %Z")
+          echo "Israel local time: $LOCAL"
+
+          if [ "$HOUR" -ge 9 ] && [ "$HOUR" -lt 21 ]; then
+            echo "in_window=true" >> "$GITHUB_OUTPUT"
+            echo "Inside the 09:00-21:00 window - will ping."
+          else
+            echo "in_window=false" >> "$GITHUB_OUTPUT"
+            echo "Outside the 09:00-21:00 window - skipping."
+          fi
+
       - name: Ping health endpoint
+        if: steps.window.outputs.in_window == 'true' || github.event_name == 'workflow_dispatch'
         run: |
           URL="https://youtube-player-p00a.onrender.com/healthz"
 
