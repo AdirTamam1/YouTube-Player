@@ -1,6 +1,11 @@
 const Video = require("../models/videos");
-const { saveFile } = require("./publicFileUtils");
-const { generateUniqueId } = require("./idGenerator");
+// The Comment model is required directly rather than through commentService,
+// which already depends on this file; going through it would be a cycle.
+const Comment = require("../models/comments");
+const fileStore = require("./fileStore");
+
+// Ships with the React build, so it is a static path and not a GridFS file.
+const DEFAULT_THUMBNAIL = "/thumbnails/placeholder.png";
 
 async function findAll() {
   const videos =  await Video.find();
@@ -31,17 +36,19 @@ async function videosByAuthorId(authorId) {
 }
 
 async function create(title, description, authorId, videoFile, thumbnailFile) {
-  // Save video and thumbnail files (not the video object! that is saved in the videos array)
-  let thumbnailUrl;
-  if (!thumbnailFile) {
-    thumbnailFile = "thumbnails/placeholder.jpg";
-  } else {
-    thumbnailUrl = saveFile("thumbnails", thumbnailFile, generateUniqueId());
-  }
   if (!videoFile) {
     return null;
   }
-  const videoUrl = saveFile("videos", videoFile, generateUniqueId());
+
+  // The previous version assigned the fallback to `thumbnailFile` instead of
+  // `thumbnailUrl`, leaving `thumbnail` undefined and failing the schema's
+  // required check — and it pointed at placeholder.jpg while the file on disk
+  // is placeholder.png.
+  const thumbnailUrl = thumbnailFile
+    ? await fileStore.saveUpload(thumbnailFile, { folder: "thumbnails" })
+    : DEFAULT_THUMBNAIL;
+
+  const videoUrl = await fileStore.saveUpload(videoFile, { folder: "videos" });
 
   const video = new Video({
     title,
@@ -57,14 +64,14 @@ async function create(title, description, authorId, videoFile, thumbnailFile) {
 async function update(id, title, description) {
   try {
     const video = await Video.findById(id);
-    
+
     if (video === null) {
       return null;
     }
-    
+
     video.title = title ? title : video.title;
     video.description = description ? description : video.description;
-    
+
     return (await video.save()).toObject();
   } catch (e) {
     return null;
@@ -73,12 +80,14 @@ async function update(id, title, description) {
 
 async function updateViews(id) {
   try {
-    const video = await Video.findById(id);
-    if (video === null) {
-      return null;
-    }
-    video.views += 1;
-    return (await video.save()).toObject();
+    // $inc in a single atomic operation, rather than read-modify-write, so two
+    // simultaneous viewers cannot overwrite each other's increment.
+    const video = await Video.findByIdAndUpdate(
+      id,
+      { $inc: { views: 1 } },
+      { new: true }
+    );
+    return video ? video.toObject() : null;
   }
   catch (e) {
     return null;
@@ -87,16 +96,37 @@ async function updateViews(id) {
 
 async function remove(id) {
   try {
-    return await Video.findByIdAndDelete(id);
+    const video = await Video.findByIdAndDelete(id);
+    if (!video) {
+      return null;
+    }
+
+    // Clean up everything the video owned, otherwise deleted videos leave
+    // their files and comments behind, consuming the Atlas storage quota.
+    await Promise.all([
+      fileStore.deleteFile(video.video),
+      fileStore.deleteFile(video.thumbnail),
+      Comment.deleteMany({ videoId: id }),
+    ]);
+
+    return video;
   } catch (e) {
+    console.error("Error removing video:", e.message);
     return null;
   }
 }
 
 async function removeByAuthorId(authorId) {
   try {
-    return await Video.deleteMany({ authorId });
+    const videos = await Video.find({ authorId });
+
+    for (const video of videos) {
+      await remove(video._id);
+    }
+
+    return true;
   } catch (e) {
+    console.error("Error removing videos by author:", e.message);
     return false;
   }
 }
@@ -111,4 +141,5 @@ module.exports = {
   updateViews,
   videosByAuthorId,
   removeByAuthorId,
+  DEFAULT_THUMBNAIL,
 };

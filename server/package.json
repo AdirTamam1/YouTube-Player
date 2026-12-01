@@ -1,24 +1,28 @@
 {
-  "name": "server",
+  "name": "youtube-clone-server",
   "version": "1.0.0",
-  "main": "index.js",
+  "main": "app.js",
+  "engines": {
+    "node": ">=18.0.0"
+  },
   "scripts": {
-    "start": "SET NODE_ENV=local && node app.js",
-    "debug": "SET NODE_ENV=local && SET DEBUG=express:* && node app.js",
-    "clean": "if exist .\\build rmdir /s /q .\\build && if exist ..\\web\\public rmdir /s /q ..\\web\\public",
-    "build": "npm run clean && xcopy /y /e .\\public ..\\web\\public\\ && npm run build --prefix ../web && move ..\\web\\build .\\"
+    "start": "node app.js",
+    "build": "node scripts/build.js",
+    "clean": "node scripts/clean.js",
+    "seed": "node scripts/seed.js",
+    "check": "node scripts/check.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "description": "",
+  "description": "REST API and static host for the YouTube clone",
   "dependencies": {
+    "bcryptjs": "^2.4.3",
     "body-parser": "^1.20.2",
     "cors": "^2.8.5",
-    "custom-env": "^2.0.2",
     "express": "^4.19.2",
     "jsonwebtoken": "^9.0.2",
     "mongoose": "^8.5.1",
-    "multer": "^1.4.5-lts.1"
+    "multer": "^2.0.1"
   }
 }

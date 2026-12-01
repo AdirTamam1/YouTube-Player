@@ -1,8 +1,26 @@
+const bcrypt = require("bcryptjs");
 const User = require("../models/users");
 const videoService = require("./videoService");
 const commentService = require("./commentService");
-const { generateUniqueId } = require("./idGenerator");
-const { saveFile } = require("./publicFileUtils");
+const fileStore = require("./fileStore");
+
+const SALT_ROUNDS = 10;
+
+// Ships with the React build, so it is a static path and not a GridFS file.
+const DEFAULT_PFP = "/pfps/placeholder.jpg";
+
+async function hashPassword(plaintext) {
+  return bcrypt.hash(plaintext, SALT_ROUNDS);
+}
+
+async function verifyPassword(plaintext, hash) {
+  if (typeof plaintext !== "string" || typeof hash !== "string") return false;
+  try {
+    return await bcrypt.compare(plaintext, hash);
+  } catch (error) {
+    return false;
+  }
+}
 
 async function findAll() {
   // Return a copy of the users array
@@ -31,18 +49,14 @@ async function create(username, displayName, password, pfpFile) {
     return null;
   }
 
-  // Save profile picture file
-  let pfpUrl;
-  if (pfpFile === undefined) {
-    pfpUrl = "pfps/placeholder.jpg";
-  } else {
-    pfpUrl = saveFile("pfps", pfpFile, generateUniqueId());
-  }
+  const pfpUrl = pfpFile
+    ? await fileStore.saveUpload(pfpFile, { folder: "pfps" })
+    : DEFAULT_PFP;
 
   const user = new User({
     username,
     displayName,
-    password,
+    password: await hashPassword(password),
     pfp: pfpUrl,
   });
 
@@ -60,30 +74,45 @@ async function update(id, displayName, password, pfpFile) {
 
     // Username should not be updated!
     user.displayName = displayName ? displayName : user.displayName;
-    user.password = password ? password : user.password;
-    if (pfpFile !== undefined) {
-      const pfpUrl = saveFile("pfps", pfpFile, generateUniqueId());
-      user.pfp = pfpUrl;
+
+    if (password) {
+      user.password = await hashPassword(password);
+    }
+
+    if (pfpFile) {
+      const previousPfp = user.pfp;
+      user.pfp = await fileStore.saveUpload(pfpFile, { folder: "pfps" });
+      // Don't leave the replaced picture behind as an orphan in GridFS.
+      // A no-op when the previous value was the static placeholder.
+      await fileStore.deleteFile(previousPfp);
     }
 
     await user.save();
     return user.toObject();
   } catch (e) {
+    console.error("Error updating user:", e.message);
     return null;
   }
 }
 
 async function remove(id) {
   try {
-    const user = await User.findByIdAndDelete(id);
+    const user = await User.findById(id);
     if (user === null) {
       return false;
     }
 
-    await videoService.removeByAuthorId(id);
+    // Comments first: they are looked up by author and detached from their
+    // videos, so this has to happen before the videos are deleted.
     await commentService.removeByAuthorId(id);
+    await videoService.removeByAuthorId(id);
+
+    await fileStore.deleteFile(user.pfp);
+    await User.findByIdAndDelete(id);
+
     return true;
   } catch (e) {
+    console.error("Error removing user:", e.message);
     return false;
   }
 }
@@ -95,4 +124,7 @@ module.exports = {
   create,
   update,
   remove,
+  hashPassword,
+  verifyPassword,
+  DEFAULT_PFP,
 };

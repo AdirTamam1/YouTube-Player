@@ -1,9 +1,12 @@
 const Comment = require("../models/comments");
+const Video = require("../models/videos");
 const videoService = require("./videoService");
 
 async function findAll(videoId) {
   try {
-    const video = await videoService.findById(videoId, (populate = true));
+    // `true` asks findById for the mongoose document rather than a plain
+    // object, because populate() only exists on the document.
+    const video = await videoService.findById(videoId, true);
     if (video === null) {
       return [];
     }
@@ -24,6 +27,12 @@ async function findById(videoId, commentId, model = false) {
 
     const comment = await Comment.findById(commentId);
 
+    // Previously called .toObject() unconditionally, which threw a TypeError
+    // on a comment id that does not exist instead of returning null.
+    if (!comment) {
+      return null;
+    }
+
     return model ? comment : comment.toObject();
   } catch (e) {
     return null;
@@ -32,7 +41,7 @@ async function findById(videoId, commentId, model = false) {
 
 async function create(videoId, authorId, text) {
   try {
-    const video = await videoService.findById(videoId, (model = true));
+    const video = await videoService.findById(videoId, true);
     if (video === null) {
       return null;
     }
@@ -49,13 +58,14 @@ async function create(videoId, authorId, text) {
 
     return comment.toObject();
   } catch (e) {
+    console.error("Error creating comment:", e.message);
     return null;
   }
 }
 
 async function update(videoId, commentId, text) {
   try {
-    const comment = await findById(videoId, commentId, model = true);
+    const comment = await findById(videoId, commentId, true);
     if (comment === null) {
       return null;
     }
@@ -69,29 +79,54 @@ async function update(videoId, commentId, text) {
 
 async function remove(videoId, commentId) {
   try {
-    const video = videoService.findById(videoId);
+    // The previous version was missing an await here, so `video` was a pending
+    // promise and the null check could never fire.
+    const video = await videoService.findById(videoId);
     if (video === null) {
       return false;
     }
 
-    return (await Comment.findByIdAndDelete(commentId)).toObject();
+    const comment = await Comment.findByIdAndDelete(commentId);
+    if (!comment) {
+      return false;
+    }
+
+    // Keep the video's comments array consistent with the collection.
+    await Video.updateOne({ _id: videoId }, { $pull: { comments: comment._id } });
+
+    return comment.toObject();
   } catch (e) {
-    return null;
+    console.error("Error removing comment:", e.message);
+    return false;
   }
 }
 
 async function removeByAuthorId(authorId) {
   try {
-    const deleted = await Comment.deleteMany({ authorId });
+    // deleteMany returns { acknowledged, deletedCount } — not an array of the
+    // deleted documents. The previous version iterated that result object and
+    // called .toObject() on it, so deleting an account always threw.
+    const comments = await Comment.find({ authorId }).select("_id videoId");
 
-    for (const comment of deleted) {
-      const video = await videoService.findById(comment.videoId);
-      video.comments.pull(comment);
-      await video.save();
+    if (comments.length === 0) {
+      return true;
     }
 
-    return deleted.toObject();
+    await Promise.all(
+      comments
+        .filter((comment) => comment.videoId)
+        .map((comment) =>
+          Video.updateOne(
+            { _id: comment.videoId },
+            { $pull: { comments: comment._id } }
+          )
+        )
+    );
+
+    await Comment.deleteMany({ authorId });
+    return true;
   } catch (e) {
+    console.error("Error removing comments by author:", e.message);
     return false;
   }
 }

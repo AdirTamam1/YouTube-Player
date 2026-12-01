@@ -1,0 +1,37 @@
+# Render blueprint. Commit this and Render will pick it up automatically when
+# you connect the repository (New -> Blueprint).
+#
+# Why Render rather than Vercel: this is a single long-running Express process
+# that streams video out of GridFS. Vercel runs serverless functions with
+# per-request time and response-size limits, which is a poor fit for streaming.
+# Render's free web service runs the app as an ordinary Node server.
+#
+# Free tier caveat worth knowing: the service sleeps after 15 minutes of
+# inactivity, so the first request after a quiet spell takes ~30 seconds to
+# wake. Everything after that is fast.
+services:
+  - type: web
+    name: youtube-clone
+    runtime: node
+    plan: free
+    region: frankfurt
+    rootDir: server
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Generated once by Render and kept thereafter, so logins survive
+      # redeploys. Nothing secret is stored in this file.
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: MONGO_DB_NAME
+        value: YouTube
+      - key: MAX_UPLOAD_MB
+        value: 25
+      # Set this in the Render dashboard, not here: it contains your password.
+      - key: MONGO_CONNECTION_STRING
+        sync: false

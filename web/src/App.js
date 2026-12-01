@@ -6,16 +6,36 @@ import HomePage from "./HomePage/HomePage";
 import LoginPage from "./LoginPage/LoginPage";
 import RegisterPage from "./RegisterPage/RegisterPage";
 import users from "./users.json";
+import {
+  readSession,
+  writeSession,
+  SESSION_EXPIRED_EVENT,
+} from "./Utils/session";
 
 export const ThemeContext = createContext("system");
 export const CurrentUserContext = createContext(null);
 
 function App() {
   const [theme, setTheme] = useState("system");
-  const [currentUser, setCurrentUser] = useState(null);
+  // Restored from localStorage on first render, so a refresh keeps the user
+  // logged in instead of silently dropping the session.
+  const [currentUser, setCurrentUser] = useState(readSession);
   const [videos, setVideos] = useState([]);
 
   const usersRef = useRef(users);
+
+  // Persist (or clear) the session whenever it changes.
+  useEffect(() => {
+    writeSession(currentUser);
+  }, [currentUser]);
+
+  // The axios interceptor fires this when the server rejects our token, which
+  // happens once the 7-day expiry passes.
+  useEffect(() => {
+    const onSessionExpired = () => setCurrentUser(null);
+    window.addEventListener(SESSION_EXPIRED_EVENT, onSessionExpired);
+    return () => window.removeEventListener(SESSION_EXPIRED_EVENT, onSessionExpired);
+  }, []);
 
   return (
     <div
