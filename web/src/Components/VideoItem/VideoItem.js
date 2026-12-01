@@ -5,7 +5,7 @@ import DisplayName from "../../Components/UserLabel/DisplayName/DisplayName";
 import VideoDropdown from "./VideoDropdown";
 import { CurrentUserContext } from "../../App";
 import { useNavigate } from "react-router-dom";
-import { useContext, useEffect, useRef, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { fetchUserById } from "../../axios/dataAccess";
 
 function VideoItem({ video, compact = false }) {
@@ -54,7 +54,7 @@ function VideoItem({ video, compact = false }) {
 
   return (
     <div
-      class="VideoItem d-flex flex-row justify-content-start card btn btn-transparent-primary mb-3 p-0 text-start w-100"
+      className="VideoItem d-flex flex-row justify-content-start card btn btn-transparent-primary mb-3 p-0 text-start w-100"
       onClick={watchVideo}
     >
       <div className="VideoItemImage ratio ratio-16x9 align-self-center overflow-hidden m-1">
@@ -65,13 +65,13 @@ function VideoItem({ video, compact = false }) {
         />
       </div>
       <div
-        class={"card-body text-truncate " + (compact ? "px-1 ps-2" : "")}
+        className={"card-body text-truncate " + (compact ? "px-1 ps-2" : "")}
         id="VideoItemBody"
       >
-        <h5 class={"card-title text-truncate " + (compact ? "w-100" : "w-75")}>
+        <h5 className={"card-title text-truncate " + (compact ? "w-100" : "w-75")}>
           {title}
         </h5>
-        <small class="card-text">
+        <small className="card-text">
           {compactViews} views 🞄 {time}{" "}
         </small>
         <div
@@ -97,7 +97,7 @@ function VideoItem({ video, compact = false }) {
           ) : null}
         </div>
         {!compact ? (
-          <small class="card-text d-inline-block text-truncate w-100">
+          <small className="card-text d-inline-block text-truncate w-100">
             {description}
           </small>
         ) : null}

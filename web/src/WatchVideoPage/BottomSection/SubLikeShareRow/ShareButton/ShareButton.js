@@ -1,6 +1,5 @@
 function ShareButton() {
   const pressed = () => {
-    const ShareBtn = document.getElementById('ShareBtn');
 
     //no implementation
   }
@@ -13,7 +12,7 @@ function ShareButton() {
         data-toggle="button"
         aria-pressed="false"
         onClick={pressed}>
-        <i class='bi bi-share-fill'> Share</i>
+        <i className='bi bi-share-fill'> Share</i>
       </button>
     </div>
   );

@@ -1,4 +1,4 @@
-import { useContext, useEffect, useRef, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { compact } from "../../../../Utils/Compact";
 import { CurrentUserContext } from "../../../../App";
 import { useNavigate } from "react-router-dom";
@@ -35,7 +35,7 @@ function LikeButton({video, setVideo}) {
         data-toggle="button"
         aria-pressed={isActive}
         onClick={onClick}>
-        {isActive ? <i class='bi bi-hand-thumbs-up-fill'></i> : <i class="bi bi-hand-thumbs-up"></i>} {compact(video.likes)}
+        {isActive ? <i className='bi bi-hand-thumbs-up-fill'></i> : <i className="bi bi-hand-thumbs-up"></i>} {compact(video.likes)}
       </button>
     </div>
   );

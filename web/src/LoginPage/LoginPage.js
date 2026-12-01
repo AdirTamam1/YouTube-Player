@@ -9,7 +9,7 @@ import "./LoginPage.css";
 function LoginPage() {
   const [validated, setValidated] = useState(false);
   const { setCurrentUser } = useContext(CurrentUserContext);
-  const [errorMessage, setErrorMessage] = useState("Invalid credentials");
+  const [errorMessage, setErrorMessage] = useState("");
   const [isValid, setIsValid] = useState(false);
 
   const [username, setUsername] = useState("");
@@ -28,12 +28,18 @@ function LoginPage() {
       setIsValid(true);
       navigate("/");
     } catch (error) {
-      if (error.response && error.response.data) {
-        const message = error.response.data.message;
-        setErrorMessage(message);
+      // Distinguish a rejected login from the server being unreachable.
+      // Showing "Invalid credentials" for a network error told users their
+      // password was wrong when the server was simply still waking up.
+      if (error.response && error.response.data && error.response.data.message) {
+        setErrorMessage(error.response.data.message);
+      } else if (error.response) {
+        setErrorMessage("Something went wrong. Please try again.");
       } else {
         console.error("Error logging in:", error);
-        setErrorMessage("An error occurred");
+        setErrorMessage(
+          "Could not reach the server. It may be starting up - wait a few seconds and try again."
+        );
       }
       setIsValid(false);
     }

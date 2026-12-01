@@ -18,7 +18,7 @@ import { getUserToken, registerUser } from "../axios/dataAccess";
 
 function RegisterPage({ users }) {
   const [validated, setValidated] = useState(false);
-  const { currentUser, setCurrentUser } = useContext(CurrentUserContext);
+  const { setCurrentUser } = useContext(CurrentUserContext);
 
   const [username, setUsername] = useState("");
   const [usernameError, setUsernameError] = useState("");

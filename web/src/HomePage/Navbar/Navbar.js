@@ -3,7 +3,7 @@ import { Dropdown } from "react-bootstrap";
 import { Link, useNavigate, createSearchParams } from "react-router-dom";
 import { ThemeContext } from "../../App";
 import { CurrentUserContext } from "../../App";
-import { useContext, useRef, useState } from "react";
+import { useContext, useRef } from "react";
 import UserLabel from "../../Components/UserLabel/UserLabel";
 import "./Navbar.css";
 
@@ -44,7 +44,7 @@ function Navbar() {
           className="navbar-brand mx-4 p-0 my-0 fs-1 fw-bold text-primary d-flex align-items-baseline"
           to="/"
         >
-          <i class="bi bi-youtube me-2 mb-0"></i>
+          <i className="bi bi-youtube me-2 mb-0"></i>
           <p className="display-6 mb-0">YouTube</p>
         </Link>
         <Form
@@ -61,7 +61,7 @@ function Navbar() {
             ref={query}
           />
           <Button variant="outline-primary" type="submit">
-            <i class="bi bi-search m-0"></i>
+            <i className="bi bi-search m-0"></i>
           </Button>
         </Form>
 
@@ -69,11 +69,11 @@ function Navbar() {
           <Dropdown onSelect={handleSelectTheme}>
             <Dropdown.Toggle variant="secondary" id="dropdown-basic">
               {theme === "system" ? (
-                <i class="bi bi-circle-half"></i>
+                <i className="bi bi-circle-half"></i>
               ) : theme === "light" ? (
-                <i class="bi bi-brightness-high"></i>
+                <i className="bi bi-brightness-high"></i>
               ) : (
-                <i class="bi bi-moon-fill"></i>
+                <i className="bi bi-moon-fill"></i>
               )}
             </Dropdown.Toggle>
             <Dropdown.Menu>
@@ -81,14 +81,14 @@ function Navbar() {
                 className="btn-transparent-primary-strong"
                 eventKey="Light"
               >
-                <i class="bi bi-brightness-high me-2"></i>
+                <i className="bi bi-brightness-high me-2"></i>
                 Light
               </Dropdown.Item>
               <Dropdown.Item
                 className="btn-transparent-primary-strong"
                 eventKey="Dark"
               >
-                <i class="bi bi-moon-fill me-2"></i>
+                <i className="bi bi-moon-fill me-2"></i>
                 Dark
               </Dropdown.Item>
               <Dropdown.Divider />
@@ -96,7 +96,7 @@ function Navbar() {
                 className="btn-transparent-primary-strong"
                 eventKey="System"
               >
-                <i class="bi bi-circle-half me-2"></i>
+                <i className="bi bi-circle-half me-2"></i>
                 System
               </Dropdown.Item>
             </Dropdown.Menu>

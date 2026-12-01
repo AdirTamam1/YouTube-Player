@@ -15,7 +15,7 @@ const CustomDropdown = React.forwardRef(({ children, onClick }, ref) => (
     }}
     className="btn btn-transparent-primary p-1"
   >
-    <i class="bi bi-three-dots-vertical"></i>
+    <i className="bi bi-three-dots-vertical"></i>
     {children}
   </button>
 ));
@@ -56,11 +56,11 @@ function CommentDropdown({ videoId, comment, comments, setComments }) {
         ></Dropdown.Toggle>
         <Dropdown.Menu>
           <Dropdown.Item as="button" eventKey="edit">
-            <i class="bi bi-pencil-square me-3"></i>
+            <i className="bi bi-pencil-square me-3"></i>
             Edit
           </Dropdown.Item>
           <Dropdown.Item as="button" eventKey="delete">
-            <i class="bi bi-trash3 me-3"></i>
+            <i className="bi bi-trash3 me-3"></i>
             Delete
           </Dropdown.Item>
         </Dropdown.Menu>
